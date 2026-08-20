@@ -554,16 +554,16 @@ renderproc(void *)
 
 	threadsetname("renderproc");
 
-	t0 = nanosec();
+	t0 = uptime();
 	for(;;){
 		qlock(&scenelk);
 		shootcamera(camera);
 		qunlock(&scenelk);
 
-		Δt = nanosec() - t0;
+		Δt = uptime() - t0;
 		if(Δt > HZ2NS(60)){
 			nbsend(drawc, nil);
-			t0 = nanosec();
+			t0 = uptime();
 		}else{
 			Δt = HZ2NS(60) - Δt;
 			if(Δt > 1000000ULL)
@@ -582,11 +582,11 @@ drawproc(void *)
 
 	for(;;){
 		recv(drawc, nil);
-		t0 = nanosec();
+		t0 = uptime();
 		rlockdisplay(display);
 		redraw();
 		runlockdisplay(display);
-		updatestats(&dstats, nanosec() - t0);
+		updatestats(&dstats, uptime() - t0);
 	}
 }
 

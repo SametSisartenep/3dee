@@ -168,7 +168,7 @@ userlog_send(Userlog *l, char *msg, ...)
 
 	m->i = eallocimage(display, Rpt(off, addpt(off, dim)), XRGB32, 0, DNofill);
 	stringbg(m->i, m->i->r.min, display->white, ZP, font, m->s, display->black, ZP);
-	m->eol = nanosec() + 5*SEC;
+	m->eol = uptime() + 5*SEC;
 
 	qlock(l);
 	m->prev = l->msgs.prev;
@@ -201,7 +201,7 @@ userlog_update(Userlog *l)
 	qlock(l);
 	for(m = l->msgs.next; m != &l->msgs; m = nm){
 		nm = m->next;
-		if(nanosec() >= m->eol)
+		if(uptime() >= m->eol)
 			l->delmsg(l, m);
 	}
 	qunlock(l);
@@ -520,7 +520,7 @@ renderproc(void *)
 
 	threadsetname("renderproc");
 
-	t0 = nanosec();
+	t0 = uptime();
 	for(;;){
 		qlock(&scenelk);
 		shootcamera(cam);
@@ -528,10 +528,10 @@ renderproc(void *)
 
 		shootcamera(compass.cam);
 
-		Δt = nanosec() - t0;
+		Δt = uptime() - t0;
 		if(Δt > HZ2NS(60)){
 			nbsend(drawc, nil);
-			t0 = nanosec();
+			t0 = uptime();
 		}else{
 			Δt = HZ2NS(60) - Δt;
 			if(Δt > 1000000ULL)
@@ -550,11 +550,11 @@ drawproc(void *)
 
 	for(;;){
 		recv(drawc, nil);
-		t0 = nanosec();
+		t0 = uptime();
 		rlockdisplay(display);
 		redraw();
 		runlockdisplay(display);
-		updatestats(&dstats, nanosec() - t0);
+		updatestats(&dstats, uptime() - t0);
 
 		usrlog->update(usrlog);
 	}

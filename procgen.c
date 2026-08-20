@@ -205,7 +205,7 @@ threadmain(int argc, char *argv[])
 	scn->addent(scn, ent);
 
 	do{
-		time = nanosec();
+		time = uptime();
 		setuniform(cam, "time", VANumber, &time);
 		shootcamera(cam);
 	}while(skip--);
