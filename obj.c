@@ -165,20 +165,14 @@ loadobjmodel(Model *m, OBJ *obj)
 				mtl.specular = objmtl->Ks;
 			mtl.shininess = objmtl->Ns;
 
-			if(objmtl->map_Kd != nil){
-				mtl.diffusemap = alloctexture(sRGBTexture, nil);
-				mtl.diffusemap->image = dupmemimage(objmtl->map_Kd->image);
-			}
+			if(objmtl->map_Kd != nil)
+				mtl.diffusemap = alloctexture(sRGBTexture, dupmemimage(objmtl->map_Kd->image));
 
-			if(objmtl->map_Ks != nil){
-				mtl.specularmap = alloctexture(sRGBTexture, nil);
-				mtl.specularmap->image = dupmemimage(objmtl->map_Ks->image);
-			}
+			if(objmtl->map_Ks != nil)
+				mtl.specularmap = alloctexture(sRGBTexture, dupmemimage(objmtl->map_Ks->image));
 
-			if(objmtl->norm != nil){
-				mtl.normalmap = alloctexture(RAWTexture, nil);
-				mtl.normalmap->image = dupmemimage(objmtl->norm->image);
-			}
+			if(objmtl->norm != nil)
+				mtl.normalmap = alloctexture(RAWTexture, dupmemimage(objmtl->norm->image));
 
 			idx = m->addmaterial(m, mtl);
 			addmtlmap(&mtlmap, objmtl, idx);
